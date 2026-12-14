@@ -97,7 +97,6 @@ app.get("/api/consultations", async (req, res) => {
     }
 });
 
-
 // Get consultation by ID
 app.get("/api/consultations/:id", async (req, res) => {
     try {
@@ -163,11 +162,14 @@ app.post("/api/consultations", async (req, res) => {
             attending_bhw,
             status
         } = req.body;
+        const patientId = Number(patient_id);
 
         if (
-            !Number.isSafeInteger(patient_id) ||
-            patient_id <= 0 ||
-            !consult_date ||
+            !Number.isSafeInteger(patientId) ||
+            patientId <= 0 ||
+          !consult_date ||
+Number.isNaN(Date.parse(consult_date)) ||
+new Date(consult_date) > new Date() ||
             !chief_complaint?.trim() ||
             !vital_signs?.trim() ||
             !diagnosis?.trim() ||
@@ -192,7 +194,7 @@ app.post("/api/consultations", async (req, res) => {
             VALUES ($1, $2, $3, $4, $5, $6, $7)
             RETURNING *
         `, [
-            patient_id,
+            patientId,
             consult_date,
             chief_complaint.trim(),
             vital_signs.trim(),
@@ -235,11 +237,14 @@ app.put("/api/consultations/:id", async (req, res) => {
             attending_bhw,
             status
         } = req.body;
+        const patientId = Number(patient_id);
 
         if (
-            !Number.isSafeInteger(patient_id) ||
-            patient_id <= 0 ||
+            !Number.isSafeInteger(patientId) ||
+patientId <= 0 ||
             !consult_date ||
+Number.isNaN(Date.parse(consult_date)) ||
+new Date(consult_date) > new Date() ||
             !chief_complaint?.trim() ||
             !vital_signs?.trim() ||
             !diagnosis?.trim() ||
@@ -265,7 +270,7 @@ app.put("/api/consultations/:id", async (req, res) => {
             WHERE consult_id = $8
             RETURNING *
         `, [
-            patient_id,
+            patientId,
             consult_date,
             chief_complaint.trim(),
             vital_signs.trim(),
@@ -374,7 +379,9 @@ app.post("/api/patients", async (req, res) => {
             !Number.isSafeInteger(Number(barangay_id)) ||
             Number(barangay_id) <= 0 ||
             !date_of_birth ||
-            !sex ||
+Number.isNaN(Date.parse(date_of_birth)) ||
+new Date(date_of_birth) > new Date() ||
+            !["Male", "Female"].includes(sex) ||
             !contact_number?.trim() ||
             !purok_address?.trim()
         ) {
@@ -395,12 +402,14 @@ app.post("/api/patients", async (req, res) => {
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *
         `, [
-            full_name.trim(),
-            Number(barangay_id),
-            date_of_birth,
-            sex,
-            contact_number.trim(),
-            purok_address.trim()
+
+    full_name.trim(),
+    Number(barangay_id),
+    date_of_birth,
+    sex,
+    contact_number.trim(),
+    purok_address.trim()
+
         ]);
 
         res.status(201).json({
@@ -437,9 +446,11 @@ app.put("/api/patients/:id", async (req, res) => {
             !full_name?.trim() ||
             !Number.isSafeInteger(Number(barangay_id)) ||
             Number(barangay_id) <= 0 ||
-            !date_of_birth ||
-            !sex ||
-            !contact_number?.trim() ||
+           !date_of_birth ||
+Number.isNaN(Date.parse(date_of_birth)) ||
+new Date(date_of_birth) > new Date() ||
+!["Male", "Female"].includes(sex) ||
+!contact_number?.trim() ||
             !purok_address?.trim()
         ) {
             return res.status(400).json({
