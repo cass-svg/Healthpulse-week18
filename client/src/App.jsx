@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 
+const API_URL = 'https://healthpulse-week18.onrender.com';
 function App() {
   const [consultations, setConsultations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +39,7 @@ const [formData, setFormData] = useState({
 });
 
   useEffect(() => {
-  fetch('/api/consultations')
+  fetch(`${API_URL}/api/consultations`)
     .then((response) => {
       if (!response.ok) {
         throw new Error('Failed to load consultations');
@@ -54,12 +55,12 @@ const [formData, setFormData] = useState({
       setLoading(false);
     });
 
-  fetch('/api/patients')
+  fetch(`${API_URL}/api/patients`)
     .then((response) => response.json())
     .then((data) => setPatients(data))
     .catch((err) => console.error('Patient loading error:', err));
 
-      fetch('/api/barangays')
+   fetch(`${API_URL}/api/barangays`)
   .then((response) => response.json())
   .then((data) => setBarangays(data))
   .catch((err) => console.error('Barangay loading error:', err));
@@ -104,7 +105,7 @@ if (
       throw new Error(result.error || 'Failed to add consultation');
     }
 
-    const updatedResponse = await fetch('/api/consultations');
+    const updatedResponse = await fetch(`${API_URL}/api/consultations`)
     const updatedData = await updatedResponse.json();
 
     setConsultations(updatedData);
@@ -169,7 +170,7 @@ const handleDeletePatient = async (id) => {
       throw new Error(result.message || 'Failed to delete patient');
     }
 
-    const updatedResponse = await fetch('/api/patients');
+    const updatedResponse = await fetch(`${API_URL}/api/patients`);
     const updatedData = await updatedResponse.json();
 
     setPatients(updatedData);
@@ -205,7 +206,7 @@ const handlePatientSubmit = async (e) => {
       throw new Error(result.message || 'Failed to add patient');
     }
 
-    const updatedResponse = await fetch('/api/patients');
+    const updatedResponse = await fetch(`${API_URL}/api/patients`)
     const updatedData = await updatedResponse.json();
 
     setPatients(updatedData);
@@ -287,7 +288,7 @@ const handleDelete = async (id) => {
       throw new Error(result.message || 'Failed to delete consultation');
     }
 
-    const updatedResponse = await fetch('/api/consultations');
+    const updatedResponse = await fetch(`${API_URL}/api/consultations`)
     const updatedData = await updatedResponse.json();
 
     setConsultations(updatedData);
