@@ -83,7 +83,7 @@ if (
   return;
 }
   try {
-    const response = await fetch(
+    const response = await fetch`${API_URL}/api/patients`(
       editingId
         ? `/api/consultations/${editingId}`
         : '/api/consultations',
@@ -187,8 +187,8 @@ const handlePatientSubmit = async (e) => {
   try {
     const response = await fetch(
   editingPatientId
-    ? `/api/patients/${editingPatientId}`
-    : '/api/patients',
+    ? `${API_URL}/api/patients/${editingPatientId}`
+    : `${API_URL}/api/patients`,
   {
     method: editingPatientId ? 'PUT' : 'POST',
       headers: {
