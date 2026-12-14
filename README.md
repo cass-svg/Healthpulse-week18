@@ -58,3 +58,19 @@ HealthPulse uses PostgreSQL hosted on Supabase.
 
 ## Project
 HealthPulse Week 18 Final Project
+
+## API Routes
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/patients | Get all patients |
+| GET | /api/patients/:id | Get one patient |
+| POST | /api/patients | Add a patient |
+| PUT | /api/patients/:id | Update a patient |
+| DELETE | /api/patients/:id | Delete a patient |
+| GET | /api/consultations | Get all consultations |
+| GET | /api/consultations/:id | Get one consultation |
+| POST | /api/consultations | Add a consultation |
+| PUT | /api/consultations/:id | Update a consultation |
+| DELETE | /api/consultations/:id | Delete a consultation |
+| GET | /api/barangays | Get barangay list |
