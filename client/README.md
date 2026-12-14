@@ -1,16 +1,75 @@
-# React + Vite
+# HealthPulse: An Integrated Community Health Record and Inventory Database System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Project Description
+HealthPulse is a web-based community health record system designed to help manage patient information and consultation records. It provides a centralized database for organizing health records in the community.
 
-Currently, two official plugins are available:
+## Technologies Used
+- React.js
+- Vite
+- Node.js
+- Express.js
+- PostgreSQL
+- Supabase
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Main Features
+- View consultation records
+- Add new consultation records
+- Edit and update consultation records
+- Delete consultation records
+- Search and filter consultations
+- View consultation details
+- Manage patient information
+- Search patient records
+- Validate required information
 
-## React Compiler
+## Project Structure
+- `client/` – React frontend
+- `server/` – Express backend and API
+- `database/` – Database SQL files
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation and Setup
 
-## Expanding the Oxlint configuration
+### 1. Clone the repository
+```bash
+git clone https://github.com/cass-svg/Healthpulse-week18.git
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 2. Install frontend dependencies
+```bash
+cd client
+npm install
+```
+
+### 3. Start the frontend
+```bash
+npm run dev
+```
+
+### 4. Install backend dependencies
+Open another terminal:
+```bash
+cd server
+npm install
+```
+
+### 5. Configure environment variables
+Create a `.env` file inside the `server` folder and add your PostgreSQL connection string:
+
+```env
+DATABASE_URL=your_supabase_connection_string
+```
+
+Never upload your actual database credentials to GitHub.
+
+### 6. Start the backend
+```bash
+node server.js
+```
+
+## Database
+The project uses PostgreSQL hosted on Supabase.
+
+Database SQL files are available in the `database/` folder.
+
+## Developer
+HealthPulse Week 18 Final Project
