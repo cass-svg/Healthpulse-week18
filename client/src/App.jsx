@@ -83,21 +83,21 @@ if (
   return;
 }
   try {
-    const response = await fetch`${API_URL}/api/patients`(
-      editingId
-        ? `/api/consultations/${editingId}`
-        : '/api/consultations',
-      {
-        method: editingId ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...formData,
-          patient_id: Number(formData.patient_id),
-        }),
-      }
-    );
+    const response = await fetch(
+  editingId
+    ? `${API_URL}/api/consultations/${editingId}`
+    : `${API_URL}/api/consultations`,
+  {
+    method: editingId ? 'PUT' : 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      ...formData,
+      patient_id: Number(formData.patient_id),
+    }),
+  }
+);
 
     const result = await response.json();
 
