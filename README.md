@@ -74,3 +74,29 @@ HealthPulse Week 18 Final Project
 | PUT | /api/consultations/:id | Update a consultation |
 | DELETE | /api/consultations/:id | Delete a consultation |
 | GET | /api/barangays | Get barangay list |
+
+## Database Structure
+
+### Patients
+- patient_id (Primary Key)
+- full_name
+- barangay_id (Foreign Key)
+- date_of_birth
+- sex
+- contact_number
+- purok_address
+
+### Consultations
+- consult_id (Primary Key)
+- patient_id (Foreign Key)
+- consult_date
+- chief_complaint
+- vital_signs
+- diagnosis
+- attending_bhw
+- status
+
+### Barangays
+- barangay_id (Primary Key)
+- barangay_name
+- municipality
