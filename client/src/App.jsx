@@ -160,10 +160,9 @@ const handleDeletePatient = async (id) => {
     setError('');
     setSuccess('');
 
-    const response = await fetch(`/api/patients/${id}`, {
-      method: 'DELETE',
-    });
-
+    const response = await fetch(`${API_URL}/api/patients/${id}`, {
+  method: 'DELETE',
+});
     const result = await response.json();
 
     if (!response.ok) {
@@ -278,7 +277,7 @@ const handleDelete = async (id) => {
   if (!confirmDelete) return;
 
   try {
-    const response = await fetch(`/api/consultations/${id}`, {
+    const response = await fetch(`${API_URL}/api/consultations/${id}`, {
       method: 'DELETE',
     });
 
