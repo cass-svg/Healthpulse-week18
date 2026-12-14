@@ -254,7 +254,7 @@ const handleView = async (id) => {
   try {
     setError('');
 
-    const response = await fetch(`/api/consultations/${id}`);
+    const response = await fetch(`${API_URL}/api/consultations/${id}`);
     const result = await response.json();
     console.log('API Response:', result);
 

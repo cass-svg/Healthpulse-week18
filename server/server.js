@@ -97,13 +97,6 @@ app.get("/api/consultations", async (req, res) => {
     }
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-    console.log(`HealthPulse server running on port ${PORT}`);
-});
-
 
 // Get consultation by ID
 app.get("/api/consultations/:id", async (req, res) => {
@@ -149,6 +142,13 @@ app.get("/api/consultations/:id", async (req, res) => {
             message: "Failed to fetch consultation."
         });
     }
+});
+
+// Start server
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`HealthPulse server running on port ${PORT}`);
 });
 
  // Add new consultation
